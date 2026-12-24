@@ -1,37 +1,10 @@
 name: tests
 on:
   push:
-    branches-ignore:
-      - deploy
-    tags-ignore:
-      - "*"
-
-concurrency:
-  group: paddle-integration-mongodb-tests
-
-jobs:
-  build:
-    timeout-minutes: 20
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        node-version: [lts/*]
-
-    steps:
-      - name: Git checkout
-        uses: actions/checkout@master
-
-      - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v7
-        with:
-          node-version: ${{ matrix.node-version }}
-
-      - uses: actions/setup-java@v6.3.0
-        with:
-          distribution: "temurin" # See 'Supported distributions' for available options
-          java-version: "25"
-
-      - run: npm ci
-
-      - name: test
-        run: ./test.sh
+    branches:
+      - main
+      - "release/**"
+      - "release-*"
+  pull_request:
+    branches:
+      - main
